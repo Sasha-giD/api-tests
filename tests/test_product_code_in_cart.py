@@ -1,7 +1,7 @@
 import pytest
 from config.settings import BASE_URL
 
-def test_product_in_cart(api_client):
+def test_product_code_in_cart(api_client):
     response = api_client.post(f"{BASE_URL}/api/cart/add?qty=1&productCode=2331133")
     assert response.status_code == 200
     response = api_client.get(f"{BASE_URL}/api/v2/cart?calculateCart=false")
